@@ -1,0 +1,23 @@
+app_type: "backend-only"
+tech_stack:
+  backend: "dotnet-aspnet-core"
+  frontend: null
+directories:
+  backend: "rip.ge.Api"
+commands:
+  start_backend: "dotnet run --project rip.ge.Api/rip.ge.Api.csproj"
+  start_frontend: null
+  syntax_check: "dotnet build --no-restore rip.ge.sln"
+  lint: null
+  # Needs verification after installing the .NET 9 runtime; the project targets net9.0.
+  test: "dotnet test rip.ge.Api.Tests/rip.ge.Api.Tests.csproj"
+  type_check: null
+  build: "dotnet build rip.ge.sln"
+  db_reset: null
+ports:
+  # No development URL is configured; ASP.NET Core's default HTTP port is 5000.
+  # Dockerfile exposes port 80 for the packaged container runtime.
+  backend: 5000
+  frontend: null
+has_web_ui: false
+env_files: []

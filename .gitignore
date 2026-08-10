@@ -1,0 +1,55 @@
+# Build results
+[Bb]in/
+[Oo]bj/
+[Oo]ut/
+[Dd]ebug/
+[Rr]elease/
+artifacts/
+
+# .NET
+*.user
+*.suo
+project.lock.json
+project.assets.json
+*.nuget.props
+*.nuget.targets
+
+# Test / coverage
+[Tt]est[Rr]esult*/
+coverage*.json
+coverage*.xml
+coverage*.info
+*.coverage
+*.coveragexml
+
+# IDEs
+.vs/
+.idea/
+*.swp
+.DS_Store
+
+# User-specific config / secrets
+appsettings.*.local.json
+secrets.json
+# ADW - AI Developer Workflows
+/agents/
+/trees/
+/logs/
+/.adw/backups/
+/.adw/config.yaml
+/.adw/templates/.prefs.json
+.env
+.ports.env
+screenshots/
+videos/
+deep_specs/
+claude-max-output.json
+claude-max-output.jsonl
+storage.json
+*.pid
+*.pgid
+# Playwright
+.playwright/
+.playwright-cli/
+.playwright-screenshots/
+.playwright-tests/
