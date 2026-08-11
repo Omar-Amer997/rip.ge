@@ -2,6 +2,7 @@ using Microsoft.AspNetCore.Builder;
 using rip.ge.Api.Security;
 using rip.ge.Api.Security.Models.Configurations;
 using rip.ge.Infrastructure.Mail.Models;
+using rip.ge.Messaging;
 
 namespace rip.ge.Api.ServiceRegistration;
 
@@ -12,6 +13,7 @@ internal static class ConfigurationsExtensions
         builder.AddSecurityConfigurations();
         builder.AddMailConfigurations();
         builder.AddClientConfigurations();
+        builder.AddMessagingConfigurations();
     }
 
     private static void AddMailConfigurations(this WebApplicationBuilder builder)
@@ -24,5 +26,11 @@ internal static class ConfigurationsExtensions
     {
         var options = builder.Configuration.GetSection("Client");
         builder.Services.Configure<ClientConfigurations>(options);
+    }
+
+    private static void AddMessagingConfigurations(this WebApplicationBuilder builder)
+    {
+        var options = builder.Configuration.GetSection("Messaging");
+        builder.Services.Configure<MessagingOptions>(options);
     }
 }
