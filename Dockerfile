@@ -6,6 +6,7 @@ COPY ./rip.ge.Api/*.csproj ./rip.ge.Api/
 COPY ./rip.ge.Domain/*.csproj ./rip.ge.Domain/
 COPY ./rip.ge.Infrastructure/*.csproj ./rip.ge.Infrastructure/
 COPY ./rip.ge.Errors/*.csproj ./rip.ge.Errors/
+COPY ./rip.ge.Messaging.Contracts/*.csproj ./rip.ge.Messaging.Contracts/
 
 RUN dotnet restore ./rip.ge.Api/
 

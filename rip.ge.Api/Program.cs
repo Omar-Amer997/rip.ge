@@ -3,6 +3,7 @@ using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Mvc.ApplicationModels;
 using Microsoft.EntityFrameworkCore;
 using rip.ge.Api;
+using rip.ge.Api.Messaging.HealthChecks;
 using rip.ge.Api.Middlewares;
 using rip.ge.Api.Security;
 using rip.ge.Api.ServiceRegistration;
@@ -27,6 +28,9 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 
 // Register Application modules
 builder.Services.AddServices();
+
+// Register health checks
+builder.Services.AddHealthChecks().AddCheck<RabbitMqHealthCheck>("rabbitmq");
 
 // Register HTTP Modules
 builder.Services.AddHttpContextAccessor();
@@ -63,6 +67,7 @@ app.UseHttpsRedirection();
 app.UseAuthentication();
 app.UseAuthorization();
 app.MapControllers();
+app.MapHealthChecks("/health");
 app.UseMiddleware<ExceptionHandlingMiddleware>();
 
 await app.RunAsync();

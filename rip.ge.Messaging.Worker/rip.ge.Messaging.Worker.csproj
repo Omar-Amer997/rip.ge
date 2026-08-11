@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk.Worker">
+
+    <PropertyGroup>
+        <TargetFramework>net9.0</TargetFramework>
+        <Nullable>enable</Nullable>
+        <ImplicitUsings>enable</ImplicitUsings>
+        <UserSecretsId>dotnet-rip.ge.messaging-9E1A5D37-6C44-4F8C-8E4A-1B2F3C4D5E6F</UserSecretsId>
+    </PropertyGroup>
+
+    <ItemGroup>
+        <FrameworkReference Include="Microsoft.AspNetCore.App" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <PackageReference Include="RabbitMQ.Client" Version="7.2.2" />
+        <PackageReference Include="Serilog.AspNetCore" Version="9.0.0" />
+    </ItemGroup>
+
+    <ItemGroup>
+        <ProjectReference Include="..\rip.ge.Infrastructure\rip.ge.Infrastructure.csproj" />
+        <ProjectReference Include="..\rip.ge.Messaging.Contracts\rip.ge.Messaging.Contracts.csproj" />
+    </ItemGroup>
+
+</Project>

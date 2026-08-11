@@ -16,6 +16,7 @@
 
     <ItemGroup>
       <ProjectReference Include="..\rip.ge.Errors\rip.ge.Errors.csproj" />
+      <ProjectReference Include="..\rip.ge.Messaging.Contracts\rip.ge.Messaging.Contracts.csproj" />
     </ItemGroup>
 
     <ItemGroup>
