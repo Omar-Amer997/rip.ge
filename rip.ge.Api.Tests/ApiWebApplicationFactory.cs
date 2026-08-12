@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using rip.ge.Api.Tests.Stubs;
 using rip.ge.Domain.Security.Interfaces;
 using rip.ge.Infrastructure;
+using rip.ge.Messaging;
 using Testcontainers.PostgreSql;
 
 namespace rip.ge.Api.Tests;
@@ -47,6 +48,14 @@ public class ApiWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
                 services.Remove(descriptor);
 
             services.AddSingleton<IVerificationTokenSender, VerificationTokenSenderStub>();
+            services.RemoveAll<IMessagePublisher>();
+            services.AddSingleton<IMessagePublisher, NoopMessagePublisher>();
         });
+    }
+
+    private sealed class NoopMessagePublisher : IMessagePublisher
+    {
+        public Task PublishAsync<T>(string messageType, T payload, CancellationToken cancellationToken = default)
+            => Task.CompletedTask;
     }
 }
