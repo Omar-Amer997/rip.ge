@@ -6,6 +6,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 using rip.ge.Api.Tests.Stubs;
 using rip.ge.Domain.Security.Interfaces;
 using rip.ge.Infrastructure;
+using rip.ge.Messaging.Publishing;
 using Testcontainers.PostgreSql;
 
 namespace rip.ge.Api.Tests;
@@ -47,6 +48,12 @@ public class ApiWebApplicationFactory : WebApplicationFactory<Program>, IAsyncLi
                 services.Remove(descriptor);
 
             services.AddSingleton<IVerificationTokenSender, VerificationTokenSenderStub>();
+
+            descriptor = services.SingleOrDefault(d => d.ServiceType == typeof(IMessageBusPublisher));
+            if (descriptor is not null)
+                services.Remove(descriptor);
+
+            services.AddSingleton<IMessageBusPublisher, MessageBusPublisherStub>();
         });
     }
 }

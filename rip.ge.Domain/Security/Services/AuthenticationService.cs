@@ -11,14 +11,18 @@ public class AuthenticationService(
     ILoginTokenGenerator loginTokenGenerator,
     EmailVerificationService emailVerificationService)
 {
-    public async Task<Result> SignUp(SignUpRequest request)
+    public async Task<Result<Guid>> SignUp(SignUpRequest request)
     {
         var result = await userRepository.CreateUser(request.UserName, request.Email, request.Name, request.Password);
 
         if (!result.IsSuccess)
             return result.Error!;
 
-        return await emailVerificationService.SendVerificationEmail(result.Value);
+        var emailResult = await emailVerificationService.SendVerificationEmail(result.Value);
+        if (!emailResult.IsSuccess)
+            return emailResult.Error!;
+
+        return result.Value;
     }
 
     public async Task<Result<LoginToken>> SignIn(SignInRequest request)
