@@ -26,7 +26,7 @@ builder.Services.AddDbContext<ApplicationDbContext>(options =>
 });
 
 // Register Application modules
-builder.Services.AddServices();
+builder.Services.AddServices(builder.Configuration);
 
 // Register HTTP Modules
 builder.Services.AddHttpContextAccessor();

@@ -3,6 +3,7 @@ using Microsoft.Extensions.DependencyInjection;
 using rip.ge.Api.Tests.Stubs;
 using rip.ge.Domain.Security.Interfaces;
 using rip.ge.Infrastructure;
+using rip.ge.Messaging.Publishing;
 
 namespace rip.ge.Api.Tests;
 
@@ -11,6 +12,7 @@ public class ControllerTestsBase : IAsyncLifetime
     protected readonly ApiWebApplicationFactory Factory;
     protected readonly HttpClient Client;
     protected readonly VerificationTokenSenderStub VerificationTokenSenderStub;
+    protected readonly MessageBusPublisherStub MessageBusPublisherStub;
 
     protected ControllerTestsBase(ApiWebApplicationFactory factory)
     {
@@ -19,6 +21,9 @@ public class ControllerTestsBase : IAsyncLifetime
         VerificationTokenSenderStub =
             (VerificationTokenSenderStub?)Factory.Services.GetService<IVerificationTokenSender>()!;
         VerificationTokenSenderStub.Clear();
+        MessageBusPublisherStub =
+            (MessageBusPublisherStub?)Factory.Services.GetService<IMessageBusPublisher>()!;
+        MessageBusPublisherStub.Clear();
     }
 
     private static async Task TruncateAllTablesAsync(IServiceProvider serviceProvider)

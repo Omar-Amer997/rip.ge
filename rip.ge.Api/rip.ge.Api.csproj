@@ -34,5 +34,6 @@
         <ProjectReference Include="..\rip.ge.Domain\rip.ge.Domain.csproj"/>
         <ProjectReference Include="..\rip.ge.Infrastructure\rip.ge.Infrastructure.csproj"/>
         <ProjectReference Include="..\rip.ge.Errors\rip.ge.Errors.csproj"/>
+        <ProjectReference Include="..\rip.ge.Messaging\rip.ge.Messaging.csproj"/>
     </ItemGroup>
 </Project>
